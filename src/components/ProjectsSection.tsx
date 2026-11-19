@@ -7,23 +7,15 @@ import { useTilt } from "@/hooks/useGsap";
 gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
-  {
-    title: "Restyling sito web della Fitup",
-    description: "Ho voluto rifare il design del sito web della Fitup per renderlo più moderno e responsive.",
-    tags: ["Vue.js", "Tailwind CSS", "Gsap", "Responsive Design"],
-    image: "/image/projects/fitup-restyle.webp",
-    linkCode: "https://github.com/simonecodarin/restyling_sito_fitup",
-    linkDemo: "https://restyling-site-fitup.netlify.app/",
-    color: "from-primary/15 to-[hsl(190,70%,50%)]/10",
-  },
-  {
-    title: "Film scope",
-    description: "Web app per la ricerca di film tramite API di TMDB. Include filtri per genere e la gestione di una watchlist personale salvata su LocalStorage.",
-    tags: ["Vue.js", "Tailwind CSS", "Gsap", "Responsive Design", "Local Storage"],
-    image: "/image/projects/film-scope.webp",
-    linkCode: "https://github.com/simonecodarin/film-scope",
-    linkDemo: "https://film-scope.netlify.app/",
-    color: "from-[hsl(190,70%,50%)]/15 to-primary/10",
+    {
+    title: "Budget",
+    description: "App full-stack per tenere sotto controllo entrate e spese: accesso con codice OTP via email, ricorrenze automatiche e gestione di una famiglia con spese condivise. Frontend in Vue, backend in .NET con PostgreSQL.",
+    tags: ["Vue.js", "Naive UI", ".NET", "Render", "Neon", "Responsive Design"],
+    image: "/image/projects/budget.webp",
+    linkCode: "https://github.com/simonecodarin/personal_wallet",
+    linkCodeBackend: "https://github.com/simonecodarin/budget-backend/tree/main/backend/GestionaleSpesaApi",
+    linkDemo: "https://portafoglio-personale.netlify.app/",
+    color: "from-[hsl(150,50%,40%)]/15 to-primary/10",
   },
   {
     title: "Pokedex",
@@ -35,23 +27,31 @@ const projects = [
     color: "from-primary/10 to-[hsl(260,60%,55%)]/10",
   },
   {
-    title: "Budget",
-    description: "App full-stack per tenere sotto controllo entrate e spese: accesso con codice OTP via email, ricorrenze automatiche e gestione di una famiglia con spese condivise. Frontend in Vue, backend in .NET con PostgreSQL.",
-    tags: ["Vue.js", "Naive UI", ".NET", "Render", "Neon", "Responsive Design"],
-    image: "/image/projects/budget.webp",
-    linkCode: "https://github.com/simonecodarin/personal_wallet",
-    linkCodeBackend: "https://github.com/simonecodarin/budget-backend/tree/main/backend/GestionaleSpesaApi",
-    linkDemo: "https://portafoglio-personale.netlify.app/",
-    color: "from-[hsl(150,50%,40%)]/15 to-primary/10",
+    title: "Film scope",
+    description: "Web app per la ricerca di film tramite API di TMDB. Include filtri per genere e la gestione di una watchlist personale salvata su LocalStorage.",
+    tags: ["Vue.js", "Tailwind CSS", "Gsap", "Responsive Design", "Local Storage"],
+    image: "/image/projects/film-scope.webp",
+    linkCode: "https://github.com/simonecodarin/film-scope",
+    linkDemo: "https://film-scope.netlify.app/",
+    color: "from-[hsl(190,70%,50%)]/15 to-primary/10",
   },
   {
-    title: "In Arrivo...",
-    description:
-      "Nuovi progetti in fase di sviluppo. Resta aggiornato per scoprire le ultime novità.",
-    tags: ["Coming Soon"],
-    color: "from-muted/50 to-muted/30",
-    placeholder: true,
+    title: "Restyling sito web della Fitup",
+    description: "Ho voluto rifare il design del sito web della Fitup per renderlo più moderno e responsive.",
+    tags: ["Vue.js", "Tailwind CSS", "Gsap", "Responsive Design"],
+    image: "/image/projects/fitup-restyle.webp",
+    linkCode: "https://github.com/simonecodarin/restyling_sito_fitup",
+    linkDemo: "https://restyling-site-fitup.netlify.app/",
+    color: "from-primary/15 to-[hsl(190,70%,50%)]/10",
   },
+  // {
+  //   title: "In Arrivo...",
+  //   description:
+  //     "Nuovi progetti in fase di sviluppo. Resta aggiornato per scoprire le ultime novità.",
+  //   tags: ["Coming Soon"],
+  //   color: "from-muted/50 to-muted/30",
+  //   placeholder: true,
+  // },
 ];
 
 const ProjectCard = ({
