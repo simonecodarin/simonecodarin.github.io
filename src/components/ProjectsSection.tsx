@@ -18,6 +18,15 @@ const projects = [
     color: "from-[hsl(150,50%,40%)]/15 to-primary/10",
   },
   {
+    title: "Kanban Team",
+    description: "Applicazione web Kanban full-stack con accesso tramite codice OTP via email, gestione workspace e bacheche, aggiornamenti in tempo reale con SignalR.",
+    tags: ["Vue.js", ".NET", "SignalR", "Responsive Design", "Brevo", "Netlify", "Render"],
+    image: "/image/projects/kanban-team.webp",
+    linkCode: "https://github.com/simonecodarin/kanban-web",
+    linkDemo: "https://kanbanteam.netlify.app",
+    color: "from-[hsl(210,70%,50%)]/15 to-primary/10",
+  },
+  {
     title: "Pokedex",
     description: "Amante dei pokemon ho voluto ricreare il famoso pokedex, a modo mio.",
     tags: ["Vue.js", "Css", "TypeScript", "Local Storage"],
@@ -73,11 +82,9 @@ const ProjectCard = ({
         className={`h-44 sm:h-52 bg-gradient-to-br ${project.color} flex items-center justify-center relative overflow-hidden`}
       >
         <div
-          className={`absolute inset-0 opacity-[1] hover:opacity-[0.8] transition-opacity duration-300 bg-cover bg-center`}
+          className="absolute inset-0 opacity-[1] hover:opacity-[0.8] transition-opacity duration-300 bg-cover bg-center cursor-pointer"
           onClick={() =>
-            !project.placeholder &&
-            project.linkDemo &&
-            window.open(project.linkDemo, "_blank")
+            project.linkDemo && window.open(project.linkDemo, "_blank")
           }
           style={
             project.image
@@ -88,50 +95,44 @@ const ProjectCard = ({
         <span className="text-4xl font-black text-foreground/[0.06] tracking-tighter select-none">
           {String(index + 1).padStart(2, "0")}
         </span>
-        {!project.placeholder && (
-          <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            {project.linkDemo && (
-              <button
-                className="p-2 rounded-full bg-background/80 backdrop-blur-sm text-foreground hover:bg-background transition-colors"
-                onClick={() => window.open(project.linkDemo, "_blank")}
-                aria-label="Apri demo live"
-                title="Apri demo live"
-              >
-                <ExternalLink size={14} />
-              </button>
-            )}
+        <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {project.linkDemo && (
+            <button
+              className="p-2 rounded-full bg-background/80 backdrop-blur-sm text-foreground hover:bg-background transition-colors"
+              onClick={() => window.open(project.linkDemo, "_blank")}
+              aria-label="Apri demo live"
+              title="Apri demo live"
+            >
+              <ExternalLink size={14} />
+            </button>
+          )}
 
-            {project.linkCode && (
-              <button
-                className="p-2 rounded-full bg-background/80 backdrop-blur-sm text-foreground hover:bg-background transition-colors"
-                onClick={() => window.open(project.linkCode, "_blank")}
-                aria-label="Visualizza codice frontend"
-                title="Visualizza codice frontend"
-              >
-                <Github size={14} />
-              </button>
-            )}
+          {project.linkCode && (
+            <button
+              className="p-2 rounded-full bg-background/80 backdrop-blur-sm text-foreground hover:bg-background transition-colors"
+              onClick={() => window.open(project.linkCode, "_blank")}
+              aria-label="Visualizza codice"
+              title="Visualizza codice"
+            >
+              <Github size={14} />
+            </button>
+          )}
 
-            {project.linkCodeBackend && (
-              <button
-                className="p-2 rounded-full bg-background/80 backdrop-blur-sm text-foreground hover:bg-background transition-colors"
-                onClick={() => window.open(project.linkCodeBackend, "_blank")}
-                aria-label="Visualizza codice backend"
-                title="Visualizza codice backend"
-              >
-                <Github size={14} />
-              </button>
-            )}
-          </div>
-        )}
+          {project.linkCodeBackend && (
+            <button
+              className="p-2 rounded-full bg-background/80 backdrop-blur-sm text-foreground hover:bg-background transition-colors"
+              onClick={() => window.open(project.linkCodeBackend, "_blank")}
+              aria-label="Visualizza codice backend"
+              title="Visualizza codice backend"
+            >
+              <Github size={14} />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="p-6">
-        <h3
-          className={`font-bold text-base mb-2 ${
-            project.placeholder ? "text-muted-foreground" : "text-foreground"
-          }`}
-        >
+        <h3 className="font-bold text-base mb-2 text-foreground">
           {project.title}
         </h3>
         <p className="text-sm text-muted-foreground leading-relaxed mb-4">
@@ -142,11 +143,7 @@ const ProjectCard = ({
             <span
               key={tag}
               data-project-tag
-              className={`text-xs font-medium px-2.5 py-1 rounded-md ${
-                project.placeholder
-                  ? "bg-muted text-muted-foreground"
-                  : "bg-primary/10 text-primary"
-              }`}
+              className="text-xs font-medium px-2.5 py-1 rounded-md bg-primary/10 text-primary"
             >
               {tag}
             </span>
