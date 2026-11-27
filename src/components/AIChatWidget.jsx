@@ -149,7 +149,7 @@ export default function AIChatWidget() {
         }
 
         .simai-launcher {
-          display: none;
+          display: none !important;
           display: flex;
           align-items: center;
           gap: 10px;
